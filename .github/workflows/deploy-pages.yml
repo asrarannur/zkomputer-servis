@@ -1,4 +1,4 @@
-name: Deploy GitHub Pages
+name: Validate website
 
 on:
   push:
@@ -7,12 +7,10 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: website-validation
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -33,18 +31,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build static site
-        run: pnpm exec vite build
+      - name: Type-check
+        run: pnpm check
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
+      - name: Verify SEO metadata and sitemap
+        run: pnpm verify:seo
 
-      - name: Upload static artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist/public
-
-      - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
+      - name: Build production site
+        run: pnpm build
