@@ -17,6 +17,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
+import { setPageMetadata } from "@/lib/pageMetadata";
 
 const BUSINESS = {
   phone: "+62 822-4857-1187",
@@ -58,6 +59,15 @@ export default function Home() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    setPageMetadata({
+      title: "Servis Laptop & Komputer di Makassar | Z KOMPUTER",
+      description:
+        "Konsultasikan kendala laptop di Z KOMPUTER, Batua, Makassar. Ceritakan gejala melalui WhatsApp dan dapatkan petunjuk ke workshop.",
+      path: "/",
+    });
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -70,7 +80,7 @@ export default function Home() {
         <div className="header-inner">
           <BrandMark />
           <nav className="desktop-nav" aria-label="Navigasi utama">
-            <a href="#layanan">Kendala</a><a href="#proses">Alur</a><a href="#lokasi">Lokasi</a><a href="/kontak">Kontak</a>
+            <a href="#layanan">Kendala</a><a href="#proses">Alur</a><a href="#lokasi">Lokasi</a><a href="/kontak/">Kontak</a>
           </nav>
           <a className="header-contact" href={BUSINESS.whatsapp} target="_blank" rel="noreferrer"><Send size={16} fill="currentColor" /><span>Chat WhatsApp</span></a>
           <button className="menu-trigger" type="button" aria-label={menuOpen ? "Tutup menu" : "Buka menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>
@@ -81,7 +91,7 @@ export default function Home() {
           <a href="#layanan" onClick={() => setMenuOpen(false)}>Kendala umum</a>
           <a href="#proses" onClick={() => setMenuOpen(false)}>Alur konsultasi</a>
           <a href="#lokasi" onClick={() => setMenuOpen(false)}>Lokasi workshop</a>
-          <a href="/kontak" onClick={() => setMenuOpen(false)}>Halaman kontak</a>
+          <a href="/kontak/" onClick={() => setMenuOpen(false)}>Halaman kontak</a>
           <a href={BUSINESS.whatsapp} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>Chat WhatsApp <DirectionArrow /></a>
         </div>
       </header>
@@ -99,8 +109,8 @@ export default function Home() {
             </div>
             <div className="hero-meta"><span><MapPin size={15} /> Batua, Makassar</span><span className="meta-divider" /><span><Phone size={14} /> {BUSINESS.phone}</span></div>
           </div>
-          <div className="hero-visual" aria-label="Meja kerja teknisi laptop">
-            <div className="hero-image-frame"><picture><source media="(max-width: 700px)" srcSet="/assets/hero-workbench-960-v2.webp" type="image/webp" /><img src="/assets/hero-workbench-v2.webp" alt="Pemeriksaan laptop di meja kerja teknisi" width={1600} height={900} fetchPriority="high" decoding="async" /></picture></div>
+          <div className="hero-visual" aria-label="Ilustrasi pemeriksaan komponen laptop">
+            <div className="hero-image-frame"><picture><source media="(max-width: 700px)" srcSet="/assets/hero-workbench-960-v2.webp" type="image/webp" /><img src="/assets/hero-workbench-v2.webp" alt="Ilustrasi pemeriksaan komponen laptop" width={1600} height={900} fetchPriority="high" decoding="async" /></picture></div>
             <div className="inspection-card">
               <div className="inspection-card__top"><span className="signal-dot" /><span>CHECK-IN SERVIS</span></div>
               <div className="inspection-card__line" /><p>Ceritakan gejalanya sebelum datang—lebih terarah, lebih cepat mulai.</p><ArrowDownRight size={22} />
@@ -123,10 +133,14 @@ export default function Home() {
               <span className="service-index">{index}</span><div><div className="diagnostic-label"><span className="signal-dot" />{label}<small>JALUR CEK</small></div><h3>{title}</h3><p>{detail}</p></div><span className="service-arrow"><ChevronRight size={25} /></span>
             </a>)}
           </div>
+          <p className="service-resources">
+            <a href="/servis-laptop-makassar/">Lihat informasi konsultasi servis laptop di Makassar <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a href="/panduan-servis-laptop/">Baca panduan sebelum menghubungi teknisi <ArrowUpRight size={16} aria-hidden="true" /></a>
+          </p>
         </section>
 
         <section className="process-section" id="proses" aria-labelledby="process-title">
-          <div className="process-visual"><picture><source media="(max-width: 700px)" srcSet="/assets/service-detail-700-v2.webp" type="image/webp" /><img src="/assets/service-detail-v2.webp" alt="Detail pemeriksaan komponen laptop" width={1100} height={1375} loading="lazy" decoding="async" /></picture><div className="process-visual__label"><span />TELITI DALAM SETIAP LANGKAH</div></div>
+          <div className="process-visual"><picture><source media="(max-width: 700px)" srcSet="/assets/service-detail-700-v2.webp" type="image/webp" /><img src="/assets/service-detail-v2.webp" alt="Ilustrasi detail komponen laptop" width={1100} height={1375} loading="lazy" decoding="async" /></picture><div className="process-visual__label"><span />ILUSTRASI KOMPONEN LAPTOP</div></div>
           <div className="process-copy">
             <div className="section-kicker section-kicker--dark"><span>02</span><div /><p>ALUR YANG SEDERHANA</p><b>ZK</b></div>
             <h2 id="process-title">Satu percakapan,<br /><em>arah yang lebih pasti.</em></h2>
@@ -166,7 +180,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="site-footer__top"><BrandMark compact /><p>Z KOMPUTER · Computer service di Makassar</p><a href={BUSINESS.website} target="_blank" rel="noreferrer">zkomputer.web.id <DirectionArrow /></a></div>
-        <div className="site-footer__bottom"><span>© {new Date().getFullYear()} Z KOMPUTER</span><a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a><a href={BUSINESS.mapsUrl} target="_blank" rel="noreferrer">Google Maps</a></div>
+        <div className="site-footer__bottom"><span>© {new Date().getFullYear()} Z KOMPUTER</span><a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a><a href="/servis-laptop-makassar/">Servis laptop</a><a href="/panduan-servis-laptop/">Panduan</a><a href={BUSINESS.mapsUrl} target="_blank" rel="noreferrer">Google Maps</a></div>
       </footer>
       <a className="floating-chat" href={BUSINESS.whatsapp} target="_blank" rel="noreferrer" aria-label="Chat Z KOMPUTER di WhatsApp"><Send size={21} fill="currentColor" /><span>WhatsApp</span></a>
     </div>

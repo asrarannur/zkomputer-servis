@@ -14,6 +14,7 @@ import {
   Send,
   Wrench,
 } from "lucide-react";
+import { setPageMetadata } from "@/lib/pageMetadata";
 
 const BUSINESS = {
   phone: "+62 822-4857-1187",
@@ -38,8 +39,12 @@ function BrandMark() {
 
 export default function Contact() {
   useEffect(() => {
-    document.title = "Kontak Z KOMPUTER — Laptop Service Makassar";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", "Hubungi Z KOMPUTER melalui WhatsApp atau telepon, atau buka rute menuju lokasi servis laptop di Makassar.");
+    setPageMetadata({
+      title: "Kontak Z KOMPUTER | Servis Laptop Makassar",
+      description:
+        "Hubungi Z KOMPUTER melalui WhatsApp atau telepon. Lihat alamat workshop di Batua, Manggala, Makassar dan buka petunjuk arah.",
+      path: "/kontak/",
+    });
   }, []);
 
   return (
@@ -48,7 +53,8 @@ export default function Contact() {
         <div className="contact-header__inner">
           <BrandMark />
           <nav className="contact-nav" aria-label="Navigasi halaman kontak">
-            <a href="/"><ArrowLeft size={15} /> Beranda</a>
+            <a href="/">Beranda</a>
+            <a href="/servis-laptop-makassar/">Servis laptop</a>
             <a href="/#lokasi">Lokasi</a>
           </nav>
           <a className="contact-header__action" href={BUSINESS.whatsapp} target="_blank" rel="noreferrer"><Send size={16} fill="currentColor" />Chat WhatsApp</a>

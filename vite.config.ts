@@ -221,6 +221,20 @@ export default defineConfig(({ command }) => ({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, "client/index.html"),
+        laptopService: path.resolve(
+          import.meta.dirname,
+          "client/servis-laptop-makassar/index.html",
+        ),
+        contact: path.resolve(import.meta.dirname, "client/kontak/index.html"),
+        laptopGuide: path.resolve(
+          import.meta.dirname,
+          "client/panduan-servis-laptop/index.html",
+        ),
+      },
+    },
   },
   server: {
     port: 3000,
