@@ -76,14 +76,33 @@ if (!robots.includes("Sitemap: https://zkomputer.web.id/sitemap.xml")) {
 }
 
 const redirects = await readFile("client/public/_redirects", "utf8");
-for (const path of [
-  "/kontak",
-  "/servis-laptop-makassar",
-  "/panduan-servis-laptop",
+for (const [from, to] of [
+  ["/contact", "/kontak/"],
+  ["/contact/", "/kontak/"],
+  ["/servis-laptop", "/servis-laptop-makassar/"],
+  ["/servis-laptop/", "/servis-laptop-makassar/"],
+  ["/kontak", "/kontak/"],
+  ["/servis-laptop-makassar", "/servis-laptop-makassar/"],
+  ["/panduan-servis-laptop", "/panduan-servis-laptop/"],
 ]) {
-  if (!redirects.includes(`${path} ${path}/ 301`)) {
-    throw new Error(`Missing canonical slash redirect for ${path}`);
+  if (!redirects.includes(`${from} ${to} 301`)) {
+    throw new Error(`Missing permanent redirect from ${from} to ${to}`);
   }
 }
 
-console.log(`OK sitemap, robots.txt, and canonical redirects — ${sitemapUrls.size} URLs`);
+const notFound = await readFile("client/public/404.html", "utf8");
+if ((notFound.match(/<h1(?:\s|>)/gi) ?? []).length !== 1) {
+  throw new Error("404.html: expected exactly one H1");
+}
+if (!/name="robots"\s+content="noindex,follow"/i.test(notFound)) {
+  throw new Error("404.html: expected noindex,follow");
+}
+for (const path of ["/", "/servis-laptop-makassar/", "/kontak/"]) {
+  if (!notFound.includes(`href="${path}"`)) {
+    throw new Error(`404.html: missing recovery link to ${path}`);
+  }
+}
+
+console.log(
+  `OK sitemap, robots.txt, legacy and canonical redirects, and 404 page — ${sitemapUrls.size} URLs`,
+);
