@@ -24,7 +24,7 @@ const BUSINESS = {
   whatsapp: "https://wa.me/6282248571187?text=Halo%20Z%20KOMPUTER%2C%20saya%20ingin%20konsultasi%20kendala%20laptop.",
   website: "https://zkomputer.web.id/",
   directions: "https://www.google.com/maps/dir/?api=1&destination=-5.1579042%2C119.4630589",
-  mapsUrl: "https://www.google.com/maps/place/Z+KOMPUTER/@-5.1610345,119.4555691,13z/data=!4m6!3m5!1s0x2dbee30091cadadd:0xcb8911b701d56565!8m2!3d-5.1579042!4d119.4630589!16s%2Fg%2F11s5vg5zrj?entry=ttu&g_ep=EgoyMDI2MDgxMi4wIKXMDSoASAFQAw%3D%3D",
+  mapsUrl: "https://www.google.com/maps/place/Z+KOMPUTER/@-5.1578989,119.460484,17z/data=!3m1!4b1!4m6!3m5!1s0x2dbee30091cadadd:0xcb8911b701d56565!8m2!3d-5.1579042!4d119.4630589!16s%2Fg%2F11s5vg5zrj",
   coordinates: { lat: -5.1579042, lng: 119.4630589 },
 };
 
