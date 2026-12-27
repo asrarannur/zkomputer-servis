@@ -223,7 +223,6 @@ img {
   letter-spacing: 0.16em;
 }
 
-.site-header,
 .editorial-header,
 .contact-header {
   position: sticky;
@@ -235,7 +234,6 @@ img {
   backdrop-filter: blur(18px);
 }
 
-.desktop-nav a,
 .editorial-header nav > a:not(.editorial-header__cta),
 .contact-nav a {
   color: #d2d3cd;
@@ -246,13 +244,11 @@ img {
   transition: color 160ms ease;
 }
 
-.desktop-nav a:hover,
 .editorial-header nav > a:hover,
 .contact-nav a:hover {
   color: var(--orange-bright);
 }
 
-.header-contact,
 .editorial-header__cta,
 .contact-header__action {
   display: inline-flex;
@@ -272,7 +268,6 @@ img {
     border-color 160ms ease;
 }
 
-.header-contact:hover,
 .editorial-header__cta:hover,
 .contact-header__action:hover {
   color: var(--white);
@@ -281,16 +276,6 @@ img {
 }
 
 .eyebrow,
-.section-kicker,
-.hero-coordinate,
-.hero-section__footer,
-.hero-art__label,
-.hero-art__index,
-.diagnostic-label,
-.service-index,
-.timeline-step__eyebrow,
-.process-visual__label,
-.location-coordinate,
 .editorial-kicker,
 .editorial-breadcrumbs,
 .contact-kicker,
@@ -301,7 +286,6 @@ img {
   text-transform: uppercase;
 }
 
-.hero-eyebrow > span,
 .editorial-kicker > span,
 .contact-kicker > span {
   width: 0.55rem;
@@ -367,24 +351,20 @@ img {
   border-color: var(--orange);
 }
 
-.section-kicker > span:first-child,
 .contact-section-label > span {
   color: var(--orange);
 }
 
-.section-kicker__rule,
 .contact-section-label > div {
   width: 2.5rem;
   height: 1px;
   background: #a6a49c;
 }
 
-.section-kicker p,
 .contact-section-label p {
   margin: 0;
 }
 
-.section-kicker b,
 .contact-section-label b {
   padding: 0.18rem 0.27rem;
   color: var(--orange);
@@ -393,10 +373,6 @@ img {
   font-weight: 500;
 }
 
-.service-heading h2,
-.location-copy h2,
-.final-cta h2,
-.process-copy h2,
 .contact-page h2 {
   margin: 0;
   font-family: "Space Grotesk", sans-serif;
@@ -406,24 +382,11 @@ img {
   line-height: 0.91;
 }
 
-.service-heading h2 em,
-.location-copy h2 em,
-.final-cta h2 em,
-.process-copy h2 em,
 .contact-page h2 em {
   color: var(--orange);
   font-style: normal;
 }
 
-.diagnostic-label .signal-dot {
-  width: 0.42rem;
-  height: 0.42rem;
-  background: var(--orange);
-  border-radius: 50%;
-}
-
-.service-resources a,
-.text-link,
 .editorial-text-link {
   display: inline-flex;
   min-height: 2.6rem;
@@ -434,13 +397,10 @@ img {
   font-weight: 800;
 }
 
-.service-resources a:hover,
-.text-link:hover,
 .editorial-text-link:hover {
   color: var(--orange);
 }
 
-.location-map iframe,
 .editorial-map-frame iframe,
 .contact-map-frame iframe {
   display: block;
@@ -450,20 +410,10 @@ img {
   filter: grayscale(0.25) saturate(0.72) contrast(1.02);
 }
 
-.location-map iframe:focus,
 .editorial-map-frame iframe:focus,
 .contact-map-frame iframe:focus {
   outline: 3px solid var(--orange);
   outline-offset: -3px;
-}
-
-.final-cta .eyebrow {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  color: #bfc0b9;
 }
 
 .site-footer,
@@ -1722,7 +1672,6 @@ img {
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .service-item,
     .editorial-card,
     .editorial-guide-list li,
     .contact-channel {
@@ -1775,9 +1724,6 @@ img {
     scroll-padding-top: 4.8rem;
   }
 
-  .header-inner,
-  .hero-section__inner,
-  .section-wrap,
   .editorial-main,
   .contact-header__inner,
   .contact-channels,
@@ -1794,20 +1740,8 @@ img {
     font-size: 0.9rem;
   }
 
-  .hero-actions .button {
-    width: 100%;
-  }
-
-  .service-heading h2,
-  .location-copy h2,
-  .process-copy h2,
-  .final-cta h2,
   .contact-page h2 {
     font-size: clamp(2.75rem, 12vw, 4.2rem);
-  }
-
-  .final-cta .eyebrow {
-    justify-content: flex-start;
   }
 
   .site-footer {
