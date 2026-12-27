@@ -89,7 +89,7 @@ export default function Contact() {
         </div>
       </header>
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <section className="contact-hero" aria-labelledby="contact-title">
           <div className="contact-hero__grid" aria-hidden="true" />
           <div className="contact-hero__copy">

@@ -227,7 +227,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <section className="landing-hero" aria-labelledby="landing-hero-title">
           <div className="landing-hero__inner">
             <div className="landing-hero__copy">

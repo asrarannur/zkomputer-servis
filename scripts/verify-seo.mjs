@@ -77,9 +77,12 @@ for (const page of pages) {
   if (page.file !== "client/index.html") {
     if (
       !html.includes('class="skip-link"') ||
-      !html.includes('id="main-content"')
+      !html.includes('id="main-content"') ||
+      !html.includes('tabindex="-1"')
     ) {
-      throw new Error(`${page.file}: missing skip link or main content target`);
+      throw new Error(
+        `${page.file}: missing skip link or focusable main content target`
+      );
     }
     if (!html.includes("-720.webp 720w")) {
       throw new Error(
@@ -116,6 +119,7 @@ if ((home.match(/<h1(?:\s|>)/gi) ?? []).length !== 1) {
 for (const token of [
   'className="skip-link"',
   'id="main-content"',
+  "tabIndex={-1}",
   "-720.webp",
   'href="/kontak/"',
   "maps-owner-memory-test-720.webp",
@@ -128,9 +132,12 @@ for (const token of [
 const contact = await readFile("client/src/pages/Contact.tsx", "utf8");
 if (
   !contact.includes('className="skip-link"') ||
-  !contact.includes('id="main-content"')
+  !contact.includes('id="main-content"') ||
+  !contact.includes("tabIndex={-1}")
 ) {
-  throw new Error("Contact.tsx: missing skip link or main content target");
+  throw new Error(
+    "Contact.tsx: missing skip link or focusable main content target"
+  );
 }
 
 const assetRefs = new Set();
