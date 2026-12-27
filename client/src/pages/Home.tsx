@@ -1,10 +1,10 @@
 /**
- * Reflow-inspired repair-shop landing page, adapted to Z KOMPUTER's verified details.
- * Reference: https://github.com/8bsite/repair-shop-website-template (MIT).
+ * ScrewFast-inspired service landing page, adapted for Z KOMPUTER.
+ * Reference: https://github.com/mearashadowfax/ScrewFast (MIT).
+ * Template reviews, client logos, prices, and service claims are not reused.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  ArrowDown,
   ArrowUpRight,
   Cpu,
   ExternalLink,
@@ -23,7 +23,7 @@ const BUSINESS = {
   phone: "+62 822-4857-1187",
   phoneHref: "tel:+6282248571187",
   whatsapp:
-    "https://wa.me/6282248571187?text=Halo%20Z%20KOMPUTER%2C%20saya%20ingin%20konsultasi%20kendala%20laptop.",
+    "https://wa.me/6282248571187?text=Halo%20Z%20KOMPUTER%2C%20saya%20ingin%20konsultasi%20kendala%20laptop%20atau%20komputer.",
   website: "https://zkomputer.web.id/",
   directions:
     "https://www.google.com/maps/dir/?api=1&destination=-5.1579042%2C119.4630589",
@@ -31,10 +31,9 @@ const BUSINESS = {
     "https://www.google.com/maps/place/Z+KOMPUTER/@-5.1578989,119.460484,17z/data=!3m1!4b1!4m6!3m5!1s0x2dbee30091cadadd:0xcb8911b701d56565!8m2!3d-5.1579042!4d119.4630589!16s%2Fg%2F11s5vg5zrj?entry=ttu",
 };
 
-const servicePrompts = [
+const consultationTopics = [
   {
     index: "01",
-    label: "POWER / BOOT",
     title: "Laptop tidak menyala",
     detail:
       "Ceritakan apa yang terjadi saat tombol daya ditekan dan kapan kendala mulai muncul.",
@@ -42,7 +41,6 @@ const servicePrompts = [
   },
   {
     index: "02",
-    label: "SPEED / THERMAL",
     title: "Performa terasa lambat",
     detail:
       "Sampaikan kapan laptop mulai melambat dan aktivitas yang sedang dilakukan.",
@@ -50,7 +48,6 @@ const servicePrompts = [
   },
   {
     index: "03",
-    label: "SYSTEM / DEVICE",
     title: "Error atau kendala sistem",
     detail:
       "Tuliskan pesan error atau kirim foto layar bila aman dan memungkinkan.",
@@ -60,25 +57,52 @@ const servicePrompts = [
 
 const consultationSteps = [
   {
-    title: "Pilih kanal komunikasi",
-    detail: "Hubungi Z KOMPUTER lewat WhatsApp atau telepon.",
-    action: "Mulai lewat WhatsApp",
-    href: BUSINESS.whatsapp,
-    external: true,
+    index: "01",
+    title: "Hubungi Z KOMPUTER",
+    detail: "Pilih WhatsApp atau telepon untuk memulai percakapan.",
   },
   {
-    title: "Ceritakan gejala laptop",
-    detail: "Jelaskan perangkat dan kendala yang Anda alami.",
-    action: "Telepon Z KOMPUTER",
-    href: BUSINESS.phoneHref,
-    external: false,
+    index: "02",
+    title: "Ceritakan kendalanya",
+    detail: "Jelaskan perangkat dan gejala yang Anda alami.",
   },
   {
-    title: "Lihat rute ke workshop",
-    detail: "Gunakan petunjuk arah saat Anda siap menuju lokasi.",
-    action: "Buka petunjuk arah",
-    href: BUSINESS.directions,
-    external: true,
+    index: "03",
+    title: "Lihat lokasi workshop",
+    detail: "Gunakan petunjuk arah ke Batua, Makassar bila akan berkunjung.",
+  },
+];
+
+const workshopPhotos = [
+  {
+    src: "/assets/maps-owner-mainboard.jpg",
+    alt: "Papan sirkuit dan alat pemeriksaan di meja kerja Z KOMPUTER",
+    caption: "Pemeriksaan komponen",
+    position: "center 68%",
+  },
+  {
+    src: "/assets/maps-owner-silver-laptop.jpg",
+    alt: "Laptop Lenovo di meja kerja Z KOMPUTER",
+    caption: "Laptop di meja kerja",
+    position: "center 52%",
+  },
+  {
+    src: "/assets/maps-owner-msi-laptop.jpg",
+    alt: "Laptop MSI terbuka di area kerja Z KOMPUTER",
+    caption: "Laptop pada area servis",
+    position: "center 62%",
+  },
+  {
+    src: "/assets/maps-owner-workshop-front.jpg",
+    alt: "Tampak luar workshop dengan papan layanan komputer dan laptop",
+    caption: "Tampak luar workshop",
+    position: "center 52%",
+  },
+  {
+    src: "/assets/maps-owner-workshop-devices.jpg",
+    alt: "Beberapa perangkat laptop dan monitor di ruang workshop",
+    caption: "Perangkat di workshop",
+    position: "center 52%",
   },
 ];
 
@@ -109,174 +133,65 @@ function BrandMark({ compact = false }: { compact?: boolean }) {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [activeStep, setActiveStep] = useState(-1);
-  const activeStepRef = useRef(-1);
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLSpanElement>(null);
-  const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
 
   useEffect(() => {
     setPageMetadata({
       title: "Servis Laptop & Komputer di Makassar | Z KOMPUTER",
       description:
-        "Konsultasikan kendala laptop di Z KOMPUTER, Batua, Makassar. Ceritakan gejala melalui WhatsApp dan dapatkan petunjuk ke workshop.",
+        "Konsultasikan kendala laptop atau komputer di Z KOMPUTER, Batua, Makassar. Hubungi melalui WhatsApp atau telepon, atau lihat lokasi workshop.",
       path: "/",
     });
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const timeline = timelineRef.current;
-    const progress = progressRef.current;
-    if (!timeline || !progress) return;
-
-    let frame = 0;
-    let markerCenters: number[] = [];
-
-    const updateProgress = () => {
-      frame = 0;
-      if (markerCenters.length === 0) return;
-
-      const viewportAnchor = window.scrollY + window.innerHeight * 0.68;
-      const first = markerCenters[0];
-      const last = markerCenters[markerCenters.length - 1];
-      const progressValue =
-        last <= first
-          ? 1
-          : Math.min(1, Math.max(0, (viewportAnchor - first) / (last - first)));
-      progress.style.transform = `scaleY(${progressValue})`;
-
-      let nextActiveStep = -1;
-      markerCenters.forEach((center, index) => {
-        if (viewportAnchor >= center) nextActiveStep = index;
-      });
-      if (nextActiveStep !== activeStepRef.current) {
-        activeStepRef.current = nextActiveStep;
-        setActiveStep(nextActiveStep);
-      }
-    };
-
-    const onScroll = () => {
-      if (frame === 0) frame = window.requestAnimationFrame(updateProgress);
-    };
-
-    const measure = () => {
-      if (frame !== 0) window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        const listRect = timeline.getBoundingClientRect();
-        const markers = stepRefs.current
-          .map(step =>
-            step?.querySelector<HTMLElement>(".timeline-step__marker")
-          )
-          .filter(
-            (marker): marker is HTMLElement =>
-              marker !== null && marker !== undefined
-          );
-        const markerRects = markers.map(marker =>
-          marker.getBoundingClientRect()
-        );
-        if (markerRects.length === 0) return;
-
-        markerCenters = markerRects.map(
-          rect => window.scrollY + rect.top + rect.height / 2
-        );
-        const firstTop =
-          markerRects[0].top + markerRects[0].height / 2 - listRect.top;
-        const lastTop =
-          markerRects[markerRects.length - 1].top +
-          markerRects[markerRects.length - 1].height / 2 -
-          listRect.top;
-        timeline.style.setProperty("--timeline-start", `${firstTop}px`);
-        timeline.style.setProperty(
-          "--timeline-length",
-          `${Math.max(1, lastTop - firstTop)}px`
-        );
-        updateProgress();
-      });
-    };
-
-    const resizeObserver = new ResizeObserver(measure);
-    resizeObserver.observe(timeline);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", measure);
-    window.addEventListener("orientationchange", measure);
-    window.addEventListener("load", measure);
-    void document.fonts?.ready.then(measure);
-    measure();
-
-    return () => {
-      if (frame !== 0) window.cancelAnimationFrame(frame);
-      resizeObserver.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("orientationchange", measure);
-      window.removeEventListener("load", measure);
-    };
-  }, []);
-
   return (
-    <div className="site-shell" id="beranda">
-      <header
-        className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}
-      >
-        <div className="header-inner">
+    <div className="site-shell landing-page" id="beranda">
+      <header className="landing-header">
+        <div className="landing-header__inner">
           <BrandMark />
-          <nav className="desktop-nav" aria-label="Navigasi utama">
-            <a href="#kendala">Kendala</a>
-            <a href="#proses">Alur</a>
+          <nav className="landing-nav" aria-label="Navigasi utama">
+            <a href="#kendala">Kendala umum</a>
+            <a href="#alur">Alur konsultasi</a>
             <a href="#lokasi">Lokasi</a>
             <a href="/panduan-servis-laptop/">Panduan</a>
           </nav>
           <a
-            className="header-contact"
+            className="landing-header__cta"
             href={BUSINESS.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
           >
             <Send size={15} aria-hidden="true" />
-            Konsultasi
+            Hubungi kami
           </a>
           <button
-            className="menu-trigger"
+            className="landing-menu-toggle"
             type="button"
             aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
+            aria-controls="landing-mobile-navigation"
             onClick={() => setMenuOpen(open => !open)}
           >
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
         <nav
-          className={`mobile-menu ${menuOpen ? "mobile-menu--open" : ""}`}
-          id="mobile-navigation"
+          className={`landing-mobile-nav ${menuOpen ? "is-open" : ""}`}
+          id="landing-mobile-navigation"
           aria-label="Navigasi seluler"
           aria-hidden={!menuOpen}
           inert={!menuOpen}
         >
           <a href="#kendala" onClick={() => setMenuOpen(false)}>
-            Kendala umum
-            <ArrowUpRight size={15} aria-hidden="true" />
+            Kendala umum <ArrowUpRight size={16} aria-hidden="true" />
           </a>
-          <a href="#proses" onClick={() => setMenuOpen(false)}>
-            Alur konsultasi
-            <ArrowUpRight size={15} aria-hidden="true" />
+          <a href="#alur" onClick={() => setMenuOpen(false)}>
+            Alur konsultasi <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <a href="#lokasi" onClick={() => setMenuOpen(false)}>
-            Lokasi workshop
-            <ArrowUpRight size={15} aria-hidden="true" />
+            Lokasi workshop <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <a href="/panduan-servis-laptop/" onClick={() => setMenuOpen(false)}>
-            Panduan
-            <ArrowUpRight size={15} aria-hidden="true" />
+            Panduan <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <a
             href={BUSINESS.whatsapp}
@@ -284,338 +199,289 @@ export default function Home() {
             rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
           >
-            Chat WhatsApp
-            <ArrowUpRight size={15} aria-hidden="true" />
+            Hubungi via WhatsApp <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </nav>
       </header>
 
       <main>
-        <section className="hero-section" aria-labelledby="hero-title">
-          <div className="hero-section__inner">
-            <div className="hero-section__topline">
-              <p className="eyebrow hero-eyebrow">
-                <span aria-hidden="true" />Z KOMPUTER / MAKASSAR
+        <section className="landing-hero" aria-labelledby="landing-hero-title">
+          <div className="landing-hero__inner">
+            <div className="landing-hero__copy">
+              <p className="landing-eyebrow">
+                <span aria-hidden="true" />Z KOMPUTER <b>/</b> MAKASSAR
               </p>
-              <span className="hero-coordinate">WORKSHOP / MAKASSAR</span>
-            </div>
-
-            <h1 className="hero-title" id="hero-title">
-              <span>Laptop</span>
-              <span className="hero-title__second">
-                bermasalah<span className="hero-title__question">?</span>
-              </span>
-              <span className="hero-title__third">mulai dari gejala.</span>
-            </h1>
-
-            <div className="hero-intro-grid">
-              <p className="hero-description">
-                Ceritakan kendala perangkat Anda kepada Z KOMPUTER. Mulai
-                konsultasi sebelum menentukan langkah berikutnya.
+              <h1 id="landing-hero-title">
+                <span className="landing-hero__title-line">Servis laptop</span>
+                <span className="landing-hero__title-line">dan komputer</span>
+                <span className="landing-hero__title-line landing-hero__title-line--accent">
+                  di Makassar.
+                </span>
+              </h1>
+              <p className="landing-hero__description">
+                Konsultasikan kendala perangkat Anda dengan Z KOMPUTER.
+                Ceritakan gejalanya untuk memulai percakapan.
               </p>
-              <div className="hero-actions">
+              <div className="landing-hero__actions">
                 <a
-                  className="button button--signal"
+                  className="landing-button landing-button--primary"
                   href={BUSINESS.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Send size={16} aria-hidden="true" />
-                  Ceritakan kendala
+                  <Send size={17} aria-hidden="true" />
+                  Konsultasi via WhatsApp
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
-                <a className="button button--quiet" href="#lokasi">
-                  <MapPin size={16} aria-hidden="true" />
+                <a
+                  className="landing-button landing-button--secondary"
+                  href="#lokasi"
+                >
+                  <MapPin size={17} aria-hidden="true" />
                   Lihat lokasi
                 </a>
               </div>
+              <div className="landing-hero__contact">
+                <a href={BUSINESS.phoneHref}>
+                  <Phone size={16} aria-hidden="true" />
+                  {BUSINESS.phone}
+                </a>
+                <span>
+                  <MapPin size={16} aria-hidden="true" />
+                  Batua, Makassar
+                </span>
+              </div>
             </div>
 
-            <div className="hero-art">
-              <picture>
-                <source
-                  media="(max-width: 700px)"
-                  srcSet="/assets/hero-workbench-960-v2.webp"
-                  type="image/webp"
-                />
-                <img
-                  src="/assets/hero-workbench-v2.webp"
-                  alt="Ilustrasi area kerja dan pemeriksaan komponen laptop"
-                  width={1600}
-                  height={900}
-                  fetchPriority="high"
-                  decoding="async"
-                />
-              </picture>
-              <div className="hero-art__frame" aria-hidden="true" />
-              <span className="hero-art__index" aria-hidden="true">
-                ZK / LAPTOP SERVICE
+            <figure className="landing-hero__visual">
+              <img
+                src="/assets/maps-owner-memory-test.jpg"
+                alt="Kartu diagnostik memori di atas komponen laptop yang sedang diperiksa"
+                width={1200}
+                height={1600}
+                fetchPriority="high"
+                decoding="async"
+              />
+              <span className="landing-hero__image-label">
+                Foto workshop Z KOMPUTER
               </span>
-              <span className="hero-art__label">
-                Ilustrasi pemeriksaan komponen laptop
-              </span>
-            </div>
-
-            <div className="hero-section__footer">
-              <span>01 — KENALI KENDALA</span>
-              <a href="#kendala">
-                Lihat gejala umum
-                <ArrowDown size={14} aria-hidden="true" />
-              </a>
-              <span>BATUA, MAKASSAR</span>
-            </div>
-            <div className="hero-meta">
-              <span>
-                <MapPin size={14} aria-hidden="true" />
-                Jl. Batua Raya XII A No.36
-              </span>
-              <span>
-                <Phone size={14} aria-hidden="true" />
-                {BUSINESS.phone}
-              </span>
-            </div>
+              <figcaption>
+                <span className="landing-hero__visual-icon">
+                  <Wrench size={17} aria-hidden="true" />
+                </span>
+                <span>
+                  <strong>Pemeriksaan komponen</strong>
+                  <small>Dokumentasi workshop Z KOMPUTER</small>
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
         <section
-          className="service-section section-wrap"
-          id="kendala"
-          aria-labelledby="service-title"
+          className="landing-gallery landing-container"
+          aria-labelledby="landing-gallery-title"
         >
-          <div className="section-kicker">
-            <span>01</span>
-            <span className="section-kicker__rule" aria-hidden="true" />
-            <span className="section-kicker__label">KENALI GEJALA</span>
-            <b>ZK</b>
-          </div>
-          <div className="service-heading">
-            <h2 id="service-title">
-              Mulai dari apa yang
-              <br />
-              <em>Anda lihat.</em>
-            </h2>
+          <div className="landing-section-heading">
+            <div>
+              <p className="landing-eyebrow landing-eyebrow--muted">
+                DOKUMENTASI WORKSHOP
+              </p>
+              <h2 id="landing-gallery-title">
+                Aktivitas dan perangkat di workshop.
+              </h2>
+            </div>
             <p>
-              Tak perlu menebak penyebabnya. Pilih gambaran kendala yang paling
-              dekat, lalu ceritakan detailnya melalui WhatsApp.
+              Foto dokumentasi yang dipublikasikan pada profil Google Maps Z
+              KOMPUTER.
             </p>
           </div>
-          <div className="service-list">
-            {servicePrompts.map(({ index, label, title, detail, Icon }) => (
-              <a
-                className="service-item"
-                href={BUSINESS.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                key={index}
-              >
-                <span className="service-index">{index}</span>
-                <div>
-                  <div className="diagnostic-label">
-                    <Icon size={14} aria-hidden="true" />
-                    {label}
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{detail}</p>
-                </div>
-                <span className="service-arrow" aria-hidden="true">
-                  <ArrowUpRight size={19} />
-                </span>
-              </a>
+          <div className="landing-gallery-grid">
+            {workshopPhotos.map(photo => (
+              <figure className="landing-gallery-card" key={photo.src}>
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={1200}
+                  height={1600}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ objectPosition: photo.position }}
+                />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
             ))}
           </div>
-          <p className="service-resources">
+        </section>
+
+        <section
+          className="landing-topics landing-container"
+          id="kendala"
+          aria-labelledby="landing-topics-title"
+        >
+          <div className="landing-section-heading">
+            <div>
+              <p className="landing-eyebrow landing-eyebrow--muted">
+                KENDALA UMUM
+              </p>
+              <h2 id="landing-topics-title">
+                Apa yang terjadi pada perangkat Anda?
+              </h2>
+            </div>
+            <p>
+              Pilih gambaran yang paling dekat lalu ceritakan detailnya. Ini
+              membantu memulai konsultasi, bukan diagnosis.
+            </p>
+          </div>
+          <div className="landing-topic-grid">
+            {consultationTopics.map(({ index, title, detail, Icon }) => {
+              const message = encodeURIComponent(
+                `Halo Z KOMPUTER, saya ingin konsultasi. Kendala yang saya alami: ${title}.`
+              );
+              return (
+                <a
+                  className="landing-topic-card"
+                  href={`https://wa.me/6282248571187?text=${message}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={index}
+                >
+                  <span className="landing-topic-card__top">
+                    <span className="landing-topic-card__icon">
+                      <Icon size={21} aria-hidden="true" />
+                    </span>
+                    <span>{index}</span>
+                  </span>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                  <span className="landing-topic-card__link">
+                    Ceritakan kendala
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+          <div className="landing-resource-links">
             <a href="/servis-laptop-makassar/">
               Informasi konsultasi servis laptop
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <a href="/panduan-servis-laptop/">
-              Baca panduan sebelum menghubungi
+              Panduan sebelum menghubungi
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
-          </p>
-        </section>
-
-        <section
-          className="process-section"
-          id="proses"
-          aria-labelledby="process-title"
-        >
-          <div className="process-copy">
-            <div className="section-kicker section-kicker--dark">
-              <span>02</span>
-              <span className="section-kicker__rule" aria-hidden="true" />
-              <span className="section-kicker__label">ALUR KONSULTASI</span>
-              <b>ZK</b>
-            </div>
-            <h2 id="process-title">
-              Dari pesan,
-              <br />
-              <em>ke petunjuk.</em>
-            </h2>
-            <p className="process-intro">
-              Alur ringkas untuk menghubungi workshop dan menemukan arah ke
-              lokasi.
-            </p>
-            <div className="process-timeline" ref={timelineRef}>
-              <div className="process-timeline__rail" aria-hidden="true">
-                <span ref={progressRef} />
-              </div>
-              <ol className="steps-list">
-                {consultationSteps.map((step, index) => (
-                  <li
-                    className={`timeline-step ${activeStep === index ? "timeline-step--active" : ""}`}
-                    aria-current={activeStep === index ? "step" : undefined}
-                    key={step.title}
-                    ref={node => {
-                      stepRefs.current[index] = node;
-                    }}
-                  >
-                    <span className="timeline-step__marker" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div className="timeline-step__body">
-                      <span className="timeline-step__eyebrow">
-                        LANGKAH {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <h3>{step.title}</h3>
-                      <p>{step.detail}</p>
-                      <a
-                        href={step.href}
-                        target={step.external ? "_blank" : undefined}
-                        rel={step.external ? "noopener noreferrer" : undefined}
-                      >
-                        {step.action}
-                        <ArrowUpRight size={15} aria-hidden="true" />
-                      </a>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-          <div className="process-visual">
-            <picture>
-              <source
-                media="(max-width: 700px)"
-                srcSet="/assets/service-detail-700-v2.webp"
-                type="image/webp"
-              />
-              <img
-                src="/assets/service-detail-v2.webp"
-                alt="Ilustrasi detail komponen laptop"
-                width={1100}
-                height={1375}
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-            <div className="process-visual__note" aria-hidden="true">
-              <Wrench size={15} />
-              <span>DETAIL / KOMPONEN</span>
-            </div>
-            <div className="process-visual__label">
-              <span aria-hidden="true" />
-              ILUSTRASI KOMPONEN LAPTOP
-            </div>
           </div>
         </section>
 
         <section
-          className="location-section section-wrap"
-          id="lokasi"
-          aria-labelledby="location-title"
+          className="landing-process"
+          id="alur"
+          aria-labelledby="landing-process-title"
         >
-          <div className="location-grid">
-            <div className="location-copy">
-              <div className="section-kicker">
-                <span>03</span>
-                <span className="section-kicker__rule" aria-hidden="true" />
-                <span className="section-kicker__label">LOKASI WORKSHOP</span>
-                <b>ZK</b>
+          <div className="landing-container">
+            <div className="landing-section-heading landing-section-heading--process">
+              <div>
+                <p className="landing-eyebrow landing-eyebrow--on-dark">
+                  ALUR KONSULTASI
+                </p>
+                <h2 id="landing-process-title">Langkah awal yang sederhana.</h2>
               </div>
-              <h2 id="location-title">
-                Z KOMPUTER
-                <br />
-                <em>di Batua.</em>
-              </h2>
-              <p className="location-address">
-                Jl. Batua Raya XII A No.36, Batua, Kec. Manggala, Kota Makassar,
-                Sulawesi Selatan 90234
+              <p>
+                Hubungi Z KOMPUTER, sampaikan kendala, lalu lihat lokasi
+                workshop jika Anda akan berkunjung.
               </p>
-              <div className="location-hours">
-                <Wrench size={17} aria-hidden="true" />
-                <span>
-                  Jam operasional dapat berubah. Konfirmasi melalui WhatsApp
-                  sebelum berkunjung.
-                </span>
-              </div>
-              <div className="location-actions">
-                <a
-                  className="button button--dark"
-                  href={BUSINESS.directions}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <MapPin size={16} aria-hidden="true" />
-                  Petunjuk arah
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-                <a
-                  className="text-link"
-                  href={BUSINESS.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Listing Google Maps
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
-              </div>
             </div>
-            <div className="map-frame location-map">
-              <iframe
-                title="Peta lokasi Z KOMPUTER di Batua, Makassar"
-                src="https://www.google.com/maps?q=-5.1579042%2C119.4630589&z=17&output=embed"
-                width="100%"
-                height="100%"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-              <span className="location-coordinate" aria-hidden="true">
-                BATUA / MAKASSAR
-              </span>
-            </div>
+            <ol className="landing-step-grid">
+              {consultationSteps.map(step => (
+                <li className="landing-step-card" key={step.index}>
+                  <span className="landing-step-card__index">{step.index}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.detail}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        <section className="final-cta" aria-label="Mulai konsultasi">
-          <p className="eyebrow">
-            <span aria-hidden="true" />
-            LANGKAH SELANJUTNYA
-          </p>
-          <h2>
-            Ceritakan gejalanya.
-            <br />
-            <em>Mulai percakapan.</em>
-          </h2>
+        <section
+          className="landing-location landing-container"
+          id="lokasi"
+          aria-labelledby="landing-location-title"
+        >
+          <div className="landing-location__copy">
+            <p className="landing-eyebrow landing-eyebrow--muted">
+              LOKASI WORKSHOP
+            </p>
+            <h2 id="landing-location-title">Temukan Z KOMPUTER di Batua.</h2>
+            <p className="landing-location__address">
+              Jl. Batua Raya XII A No.36, Batua, Kec. Manggala, Kota Makassar,
+              Sulawesi Selatan 90234
+            </p>
+            <p className="landing-location__note">
+              Jam operasional dapat berubah. Silakan konfirmasi melalui WhatsApp
+              sebelum berkunjung.
+            </p>
+            <div className="landing-location__actions">
+              <a
+                className="landing-button landing-button--primary"
+                href={BUSINESS.directions}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MapPin size={17} aria-hidden="true" />
+                Petunjuk arah
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a
+                className="landing-text-link"
+                href={BUSINESS.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Listing Google Maps
+                <ExternalLink size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <div className="landing-map">
+            <iframe
+              title="Peta lokasi Z KOMPUTER di Batua, Makassar"
+              src="https://www.google.com/maps?q=-5.1579042%2C119.4630589&z=17&output=embed"
+              width="100%"
+              height="100%"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </section>
+
+        <section className="landing-contact-band" aria-label="Mulai konsultasi">
+          <div>
+            <p className="landing-eyebrow landing-eyebrow--muted">
+              BUTUH MENGHUBUNGI KAMI?
+            </p>
+            <h2>Ceritakan kendala perangkat Anda.</h2>
+          </div>
           <a
-            className="button button--signal button--large"
+            className="landing-button landing-button--primary"
             href={BUSINESS.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
           >
             <Send size={17} aria-hidden="true" />
-            Hubungi Z KOMPUTER di WhatsApp
+            Hubungi Z KOMPUTER
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </section>
       </main>
 
-      <footer className="site-footer">
+      <footer className="site-footer landing-footer">
         <div className="site-footer__top">
           <BrandMark compact />
           <p>Z KOMPUTER · Computer service di Makassar</p>
-          <a href={BUSINESS.website} target="_blank" rel="noopener noreferrer">
+          <a href={BUSINESS.website}>
             zkomputer.web.id
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
@@ -631,13 +497,13 @@ export default function Home() {
         </div>
       </footer>
       <a
-        className="floating-chat"
+        className="floating-chat landing-floating-chat"
         href={BUSINESS.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat Z KOMPUTER di WhatsApp"
       >
-        <Send size={19} fill="currentColor" aria-hidden="true" />
+        <Send size={18} fill="currentColor" aria-hidden="true" />
         <span>WhatsApp</span>
       </a>
     </div>
