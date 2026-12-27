@@ -3,7 +3,7 @@
  * Reference: https://github.com/mearashadowfax/ScrewFast (MIT).
  * Template reviews, client logos, prices, and service claims are not reused.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Cpu,
@@ -135,6 +135,19 @@ function BrandMark({ compact = false }: { compact?: boolean }) {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
   useEffect(() => {
     setPageMetadata({
@@ -158,6 +171,7 @@ export default function Home() {
             <a href="#alur">Alur konsultasi</a>
             <a href="#lokasi">Lokasi</a>
             <a href="/panduan-servis-laptop/">Panduan</a>
+            <a href="/kontak/">Kontak</a>
           </nav>
           <a
             className="landing-header__cta"
@@ -169,6 +183,7 @@ export default function Home() {
             Hubungi kami
           </a>
           <button
+            ref={menuButtonRef}
             className="landing-menu-toggle"
             type="button"
             aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
@@ -197,6 +212,9 @@ export default function Home() {
           </a>
           <a href="/panduan-servis-laptop/" onClick={() => setMenuOpen(false)}>
             Panduan <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <a href="/kontak/" onClick={() => setMenuOpen(false)}>
+            Kontak <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <a
             href={BUSINESS.whatsapp}
