@@ -162,6 +162,30 @@ for (const ref of assetRefs) {
 }
 console.log(`OK local asset and font references — ${assetRefs.size} files`);
 
+const manifest = JSON.parse(
+  await readFile("client/public/manifest.webmanifest", "utf8")
+);
+if (!Array.isArray(manifest.icons) || manifest.icons.length < 2) {
+  throw new Error("manifest.webmanifest: expected at least two icons");
+}
+for (const icon of manifest.icons) {
+  try {
+    await access(`client/public${icon.src}`);
+  } catch {
+    throw new Error(`manifest.webmanifest: missing icon ${icon.src}`);
+  }
+}
+for (const { file } of pages) {
+  const html = await readFile(file, "utf8");
+  if (
+    !html.includes('rel="manifest"') ||
+    !html.includes('rel="apple-touch-icon"')
+  ) {
+    throw new Error(`${file}: missing manifest or apple-touch-icon link`);
+  }
+}
+console.log("OK web manifest and device icons");
+
 const sitemap = await readFile("client/public/sitemap.xml", "utf8");
 const sitemapUrls = new Set(
   [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(([, url]) => url)

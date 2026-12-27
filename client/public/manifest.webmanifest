@@ -1,0 +1,23 @@
+{
+  "name": "Z KOMPUTER — Servis Laptop & Komputer Makassar",
+  "short_name": "Z KOMPUTER",
+  "description": "Konsultasi servis laptop dan komputer di Batua, Makassar.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#17263b",
+  "icons": [
+    {
+      "src": "/assets/zkomputer-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/zkomputer-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
