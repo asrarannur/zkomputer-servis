@@ -116,6 +116,8 @@ function BrandMark({ compact = false }: { compact?: boolean }) {
       <img
         className="brand-mark__icon"
         src="/assets/zkomputer-logo-v2.webp"
+        srcSet="/assets/zkomputer-logo-96-v2.webp 96w, /assets/zkomputer-logo-v2.webp 320w"
+        sizes="38px"
         alt=""
         width={320}
         height={320}
@@ -145,6 +147,9 @@ export default function Home() {
 
   return (
     <div className="site-shell landing-page" id="beranda">
+      <a className="skip-link" href="#main-content">
+        Lewati ke konten utama
+      </a>
       <header className="landing-header">
         <div className="landing-header__inner">
           <BrandMark />
@@ -204,7 +209,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <main>
+      <main id="main-content">
         <section className="landing-hero" aria-labelledby="landing-hero-title">
           <div className="landing-hero__inner">
             <div className="landing-hero__copy">
@@ -256,6 +261,8 @@ export default function Home() {
             <figure className="landing-hero__visual">
               <img
                 src="/assets/maps-owner-memory-test.webp"
+                srcSet="/assets/maps-owner-memory-test-480.webp 480w, /assets/maps-owner-memory-test-720.webp 720w, /assets/maps-owner-memory-test.webp 1000w"
+                sizes="(max-width: 700px) calc(100vw - 2rem), (max-width: 860px) 43vw, 42vw, 546px"
                 alt="Kartu diagnostik memori di atas komponen laptop yang sedang diperiksa"
                 width={1000}
                 height={1333}
@@ -297,10 +304,16 @@ export default function Home() {
             </p>
           </div>
           <div className="landing-gallery-grid">
-            {workshopPhotos.map(photo => (
+            {workshopPhotos.map((photo, index) => (
               <figure className="landing-gallery-card" key={photo.src}>
                 <img
                   src={photo.src}
+                  srcSet={`${photo.src.replace(".webp", "-480.webp")} 480w, ${photo.src.replace(".webp", "-720.webp")} 720w, ${photo.src} 1000w`}
+                  sizes={
+                    index === 0
+                      ? "(max-width: 700px) calc(100vw - 2rem), (max-width: 860px) calc(50vw - 1.5rem), 593px"
+                      : "(max-width: 700px) calc(50vw - 1.25rem), (max-width: 860px) calc(25vw - 1.5rem), 289px"
+                  }
                   alt={photo.alt}
                   width={1000}
                   height={1333}
@@ -491,6 +504,7 @@ export default function Home() {
           <a href={BUSINESS.phoneHref}>{BUSINESS.phone}</a>
           <a href="/servis-laptop-makassar/">Servis laptop</a>
           <a href="/panduan-servis-laptop/">Panduan</a>
+          <a href="/kontak/">Kontak</a>
           <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer">
             Google Maps
           </a>

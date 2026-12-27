@@ -5,11 +5,11 @@ export type PageMetadata = {
 };
 
 const SITE_URL = "https://zkomputer.web.id";
-const DEFAULT_IMAGE = `${SITE_URL}/assets/hero-share-v2.jpg`;
+const DEFAULT_IMAGE = `${SITE_URL}/assets/og-workshop-v3.jpg`;
 
 function setMeta(attribute: "name" | "property", key: string, content: string) {
   let element = document.head.querySelector<HTMLMetaElement>(
-    `meta[${attribute}="${key}"]`,
+    `meta[${attribute}="${key}"]`
   );
 
   if (!element) {
@@ -34,7 +34,7 @@ export function setPageMetadata({ title, description, path }: PageMetadata) {
   setMeta("name", "twitter:image", DEFAULT_IMAGE);
 
   let canonical = document.head.querySelector<HTMLLinkElement>(
-    'link[rel="canonical"]',
+    'link[rel="canonical"]'
   );
   if (!canonical) {
     canonical = document.createElement("link");
