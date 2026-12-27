@@ -79,30 +79,40 @@ const workshopPhotos = [
     alt: "Papan sirkuit dan alat pemeriksaan di meja kerja Z KOMPUTER",
     caption: "Pemeriksaan komponen",
     position: "center 68%",
+    width: 1000,
+    height: 1333,
   },
   {
     src: "/assets/maps-owner-silver-laptop.webp",
     alt: "Laptop Lenovo di meja kerja Z KOMPUTER",
     caption: "Laptop di meja kerja",
     position: "center 52%",
+    width: 1000,
+    height: 1333,
   },
   {
     src: "/assets/maps-owner-msi-laptop.webp",
     alt: "Laptop MSI terbuka di area kerja Z KOMPUTER",
     caption: "Laptop pada area servis",
     position: "center 62%",
+    width: 1000,
+    height: 1333,
   },
   {
     src: "/assets/maps-owner-workshop-front.webp",
     alt: "Tampak luar workshop dengan papan layanan komputer dan laptop",
     caption: "Tampak luar workshop",
     position: "center 52%",
+    width: 1000,
+    height: 750,
   },
   {
     src: "/assets/maps-owner-workshop-devices.webp",
     alt: "Beberapa perangkat laptop dan monitor di ruang workshop",
     caption: "Perangkat di workshop",
     position: "center 52%",
+    width: 1000,
+    height: 751,
   },
 ];
 
@@ -333,8 +343,8 @@ export default function Home() {
                       : "(max-width: 700px) calc(50vw - 1.25rem), (max-width: 860px) calc(25vw - 1.5rem), 289px"
                   }
                   alt={photo.alt}
-                  width={1000}
-                  height={1333}
+                  width={photo.width}
+                  height={photo.height}
                   loading="lazy"
                   decoding="async"
                   style={{ objectPosition: photo.position }}
