@@ -75,31 +75,31 @@ const consultationSteps = [
 
 const workshopPhotos = [
   {
-    src: "/assets/maps-owner-mainboard.jpg",
+    src: "/assets/maps-owner-mainboard.webp",
     alt: "Papan sirkuit dan alat pemeriksaan di meja kerja Z KOMPUTER",
     caption: "Pemeriksaan komponen",
     position: "center 68%",
   },
   {
-    src: "/assets/maps-owner-silver-laptop.jpg",
+    src: "/assets/maps-owner-silver-laptop.webp",
     alt: "Laptop Lenovo di meja kerja Z KOMPUTER",
     caption: "Laptop di meja kerja",
     position: "center 52%",
   },
   {
-    src: "/assets/maps-owner-msi-laptop.jpg",
+    src: "/assets/maps-owner-msi-laptop.webp",
     alt: "Laptop MSI terbuka di area kerja Z KOMPUTER",
     caption: "Laptop pada area servis",
     position: "center 62%",
   },
   {
-    src: "/assets/maps-owner-workshop-front.jpg",
+    src: "/assets/maps-owner-workshop-front.webp",
     alt: "Tampak luar workshop dengan papan layanan komputer dan laptop",
     caption: "Tampak luar workshop",
     position: "center 52%",
   },
   {
-    src: "/assets/maps-owner-workshop-devices.jpg",
+    src: "/assets/maps-owner-workshop-devices.webp",
     alt: "Beberapa perangkat laptop dan monitor di ruang workshop",
     caption: "Perangkat di workshop",
     position: "center 52%",
@@ -255,10 +255,10 @@ export default function Home() {
 
             <figure className="landing-hero__visual">
               <img
-                src="/assets/maps-owner-memory-test.jpg"
+                src="/assets/maps-owner-memory-test.webp"
                 alt="Kartu diagnostik memori di atas komponen laptop yang sedang diperiksa"
-                width={1200}
-                height={1600}
+                width={1000}
+                height={1333}
                 fetchPriority="high"
                 decoding="async"
               />
@@ -302,8 +302,8 @@ export default function Home() {
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  width={1200}
-                  height={1600}
+                  width={1000}
+                  height={1333}
                   loading="lazy"
                   decoding="async"
                   style={{ objectPosition: photo.position }}
