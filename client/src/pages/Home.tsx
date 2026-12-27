@@ -6,6 +6,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Cpu,
   ExternalLink,
   Gauge,
@@ -145,7 +147,9 @@ function BrandMark({ compact = false }: { compact?: boolean }) {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activePhoto, setActivePhoto] = useState<number | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -158,6 +162,17 @@ export default function Home() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
+
+  useEffect(() => {
+    const dialog = lightboxRef.current;
+    if (!dialog) return;
+    if (activePhoto !== null && !dialog.open) dialog.showModal();
+  }, [activePhoto]);
+
+  const closeLightbox = () => lightboxRef.current?.close();
+  const showPhoto = (index: number) => {
+    setActivePhoto((workshopPhotos.length + index) % workshopPhotos.length);
+  };
 
   useEffect(() => {
     setPageMetadata({
@@ -334,21 +349,28 @@ export default function Home() {
           <div className="landing-gallery-grid">
             {workshopPhotos.map((photo, index) => (
               <figure className="landing-gallery-card" key={photo.src}>
-                <img
-                  src={photo.src}
-                  srcSet={`${photo.src.replace(".webp", "-480.webp")} 480w, ${photo.src.replace(".webp", "-720.webp")} 720w, ${photo.src} 1000w`}
-                  sizes={
-                    index === 0
-                      ? "(max-width: 700px) calc(100vw - 2rem), (max-width: 860px) calc(50vw - 1.5rem), 593px"
-                      : "(max-width: 700px) calc(50vw - 1.25rem), (max-width: 860px) calc(25vw - 1.5rem), 289px"
-                  }
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ objectPosition: photo.position }}
-                />
+                <button
+                  type="button"
+                  className="landing-gallery-card__button"
+                  onClick={() => setActivePhoto(index)}
+                  aria-label={`Perbesar foto: ${photo.caption}`}
+                >
+                  <img
+                    src={photo.src}
+                    srcSet={`${photo.src.replace(".webp", "-480.webp")} 480w, ${photo.src.replace(".webp", "-720.webp")} 720w, ${photo.src} 1000w`}
+                    sizes={
+                      index === 0
+                        ? "(max-width: 700px) calc(100vw - 2rem), (max-width: 860px) calc(50vw - 1.5rem), 593px"
+                        : "(max-width: 700px) calc(50vw - 1.25rem), (max-width: 860px) calc(25vw - 1.5rem), 289px"
+                    }
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: photo.position }}
+                  />
+                </button>
                 <figcaption>{photo.caption}</figcaption>
               </figure>
             ))}
@@ -538,6 +560,67 @@ export default function Home() {
           </a>
         </div>
       </footer>
+      <dialog
+        ref={lightboxRef}
+        className="landing-lightbox"
+        aria-labelledby="landing-lightbox-caption"
+        onClose={() => setActivePhoto(null)}
+        onClick={event => {
+          if (event.target === event.currentTarget) closeLightbox();
+        }}
+        onKeyDown={event => {
+          if (activePhoto === null) return;
+          if (event.key === "ArrowLeft") showPhoto(activePhoto - 1);
+          if (event.key === "ArrowRight") showPhoto(activePhoto + 1);
+        }}
+      >
+        {activePhoto !== null && (
+          <div className="landing-lightbox__inner">
+            <button
+              type="button"
+              className="landing-lightbox__close"
+              onClick={closeLightbox}
+              aria-label="Tutup foto"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+            <img
+              className="landing-lightbox__image"
+              src={workshopPhotos[activePhoto].src}
+              srcSet={`${workshopPhotos[activePhoto].src.replace(".webp", "-720.webp")} 720w, ${workshopPhotos[activePhoto].src} 1000w`}
+              sizes="(max-width: 900px) 92vw, 736px"
+              alt={workshopPhotos[activePhoto].alt}
+              width={workshopPhotos[activePhoto].width}
+              height={workshopPhotos[activePhoto].height}
+              decoding="async"
+            />
+            <div className="landing-lightbox__footer">
+              <span id="landing-lightbox-caption">
+                {workshopPhotos[activePhoto].caption}
+              </span>
+              <div className="landing-lightbox__nav">
+                <button
+                  type="button"
+                  onClick={() => showPhoto(activePhoto - 1)}
+                  aria-label="Foto sebelumnya"
+                >
+                  <ChevronLeft size={18} aria-hidden="true" />
+                </button>
+                <span aria-live="polite">
+                  {activePhoto + 1} / {workshopPhotos.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => showPhoto(activePhoto + 1)}
+                  aria-label="Foto berikutnya"
+                >
+                  <ChevronRight size={18} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </dialog>
       <a
         className="floating-chat landing-floating-chat"
         href={BUSINESS.whatsapp}
