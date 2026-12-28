@@ -2837,6 +2837,10 @@ img {
   .landing-section-heading {
     grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.7fr);
   }
+
+  .landing-topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 700px) {

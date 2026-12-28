@@ -6,13 +6,16 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  BatteryCharging,
   ChevronLeft,
   ChevronRight,
   Cpu,
   ExternalLink,
+  Fan,
   Gauge,
   MapPin,
   Menu,
+  Monitor,
   Phone,
   Power,
   Send,
@@ -54,6 +57,27 @@ const consultationTopics = [
     detail:
       "Tuliskan pesan error atau kirim foto layar bila aman dan memungkinkan.",
     Icon: Cpu,
+  },
+  {
+    index: "04",
+    title: "Layar blank atau bergaris",
+    detail:
+      "Jelaskan kondisi layar, misalnya gelap, bergaris, atau tampilan tidak normal saat perangkat dinyalakan.",
+    Icon: Monitor,
+  },
+  {
+    index: "05",
+    title: "Baterai cepat habis atau tidak mengisi",
+    detail:
+      "Ceritakan kapan baterai mulai boros atau apakah perangkat hanya menyala saat tersambung charger.",
+    Icon: BatteryCharging,
+  },
+  {
+    index: "06",
+    title: "Panas berlebih atau kipas berisik",
+    detail:
+      "Sampaikan kapan perangkat terasa panas dan aktivitas yang sedang berjalan saat itu.",
+    Icon: Fan,
   },
 ];
 
